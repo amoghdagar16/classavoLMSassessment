@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classavo LMS - System Architecture</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        h1 {
+            text-align: center;
+            color: #2d3748;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+        .subtitle {
+            text-align: center;
+            color: #718096;
+            margin-bottom: 40px;
+            font-size: 1.1em;
+        }
+        .architecture {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+        .layer {
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 20px;
+            background: #f7fafc;
+        }
+        .layer-title {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #2d3748;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+        .components {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+        .component {
+            background: white;
+            border: 2px solid #cbd5e0;
+            border-radius: 8px;
+            padding: 15px;
+            transition: all 0.3s ease;
+        }
+        .component:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            border-color: #667eea;
+        }
+        .component-title {
+            font-weight: bold;
+            color: #2d3748;
+            margin-bottom: 8px;
+            font-size: 1.1em;
+        }
+        .component-desc {
+            color: #4a5568;
+            font-size: 0.9em;
+            line-height: 1.5;
+        }
+        .component-tech {
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid #e2e8f0;
+            font-size: 0.85em;
+            color: #667eea;
+            font-weight: 600;
+        }
+        .flow-arrow {
+            text-align: center;
+            font-size: 2em;
+            color: #667eea;
+            margin: 10px 0;
+        }
+        .legend {
+            margin-top: 30px;
+            padding: 20px;
+            background: #edf2f7;
+            border-radius: 8px;
+        }
+        .legend-title {
+            font-weight: bold;
+            color: #2d3748;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+        .legend-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+        }
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .legend-icon {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+        }
+        .icon-frontend { background: #48bb78; }
+        .icon-backend { background: #4299e1; }
+        .icon-database { background: #ed8936; }
+        .icon-auth { background: #9f7aea; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎓 Classavo LMS - System Architecture</h1>
+        <p class="subtitle">Learning Management System | Full-Stack Architecture Diagram</p>
+        
+        <div class="architecture">
+            <!-- Client Layer -->
+            <div class="layer">
+                <div class="layer-title">📱 CLIENT LAYER (Frontend)</div>
+                <div class="components">
+                    <div class="component">
+                        <div class="component-title">React Application</div>
+                        <div class="component-desc">
+                            Single Page Application (SPA) with routing, state management, and responsive UI
+                        </div>
+                        <div class="component-tech">Tech: React 18 / Next.js 14</div>
+                    </div>
+                    <div class="component">
+                        <div class="component-title">Authentication Module</div>
+                        <div class="component-desc">
+                            Login/Register forms, role-based access control, protected routes
+                        </div>
+                        <div class="component-tech">Tech: JWT Token Storage, React Context</div>
+                    </div>
+                    <div class="component">
+                        <div class="component-title">Instructor Dashboard</div>
+                        <div class="component-desc">
+                            Course creation, chapter management, Plate.js editor integration, visibility controls
+                        </div>
+                        <div class="component-tech">Tech: Plate.js Editor, React Forms</div>
+                    </div>
+                    <div class="component">
+                        <div class="component-title">Student Dashboard</div>
+                        <div class="component-desc">
+                            Course catalog, enrollment management, chapter reading interface
+                        </div>
+                        <div class="component-tech">Tech: React Router, Axios</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flow-arrow">⬇️ HTTP/REST API ⬇️</div>
+
+            <!-- API Layer -->
+            <div class="layer">
+                <div class="layer-title">🔌 API LAYER (Backend)</div>
+                <div class="components">
+                    <div class="component">
+                        <div class="component-title">Authentication API</div>
+                        <div class="component-desc">
+                            User registration, login, token generation/refresh, role assignment
+                        </div>
+                        <div class="component-tech">Endpoints: /api/auth/register, /api/auth/login</div>
+                    </div>
+                    <div class="component">
+                        <div class="component-title">Course API</div>
+                        <div class="component-desc">
+                            CRUD operations for courses, course listing, enrollment management
+                        </div>
+                        <div class="component-tech">Endpoints: /api/courses/, /api/courses/{id}/enroll</div>
+                    </div>
+                    <div class="component">
+                        <div class="component-title">Chapter API</div>
+                        <div class="component-desc">
+                            CRUD for chapters, content management, visibility controls, chapter ordering
+                        </div>
+                        <div class="component-tech">Endpoints: /api/chapters/, /api/chapters/{id}</div>
+                    </div>
+                    <div class="component">
+                        <div class="component-title">Enrollment API</div>
+                        <div class="component-desc">
+                            Student course enrollment, enrollment status, access verification
+                        </div>
+                        <div class="component-tech">Endpoints: /api/enrollments/</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flow-arrow">⬇️ Django ORM ⬇️</div>
+
+            <!-- Business Logic Layer -->
+            <div class="layer">
+                <div class="layer-title">⚙️ BUSINESS LOGIC LAYER</div>
+                <div class="components">
+                    <div class="component">
+                        <div class="component-title">User Model & Manager</div>
+                        <div class="component-desc">
+                            Custom User model with role field (Instructor/Student), authentication logic
+                        </div>
+                        <div class="component-tech">Django: AbstractUser, Custom Manager</div>
+                    </div>
+                    <div class="component">
+                        <div class="component-title">Course Model & Logic</div>
+                        <div class="component-desc">
+                            Course creation, ownership validation, enrollment tracking
+                        </div>
+                        <div class="component-tech">Django: Models, Permissions, Signals</div>
+                    </div>
+                    <div class="component">
+                        <div class="component-title">Chapter Model & Logic</div>
+                        <div class="component-desc">
+                            Chapter content storage (JSON from Plate.js), visibility rules, ordering
+                        </div>
+                        <div class="component-tech">Django: JSONField, Validators</div>
+                    </div>
+                    <div class="component">
+                        <div class="component-title">Authorization Logic</div>
+                        <div class="component-desc">
+                            Permission checks, role-based access, ownership verification
+                        </div>
+                        <div class="component-tech">DRF: Permissions, Custom Decorators</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flow-arrow">⬇️ Database Queries ⬇️</div>
+
+            <!-- Database Layer -->
+            <div class="layer">
+                <div class="layer-title">💾 DATABASE LAYER</div>
+                <div class="components">
+                    <div class="component">
+                        <div class="component-title">User Table</div>
+                        <div class="component-desc">
+                            Stores: id, username, email, password (hashed), role, timestamps
+                        </div>
+                        <div class="component-tech">PostgreSQL / SQLite</div>
+                    </div>
+                    <div class="component">
+                        <div class="component-title">Course Table</div>
+                        <div class="component-desc">
+                            Stores: id, title, description, instructor_id (FK), created_at, updated_at
+                        </div>
+                        <div class="component-tech">Relations: One-to-Many (User)</div>
+                    </div>
+                    <div class="component">
+                        <div class="component-title">Chapter Table</div>
+                        <div class="component-desc">
+                            Stores: id, title, content (JSON), course_id (FK), is_public, order
+                        </div>
+                        <div class="component-tech">Relations: One-to-Many (Course)</div>
+                    </div>
+                    <div class="component">
+                        <div class="component-title">Enrollment Table</div>
+                        <div class="component-desc">
+                            Stores: id, student_id (FK), course_id (FK), enrolled_at
+                        </div>
+                        <div class="component-tech">Relations: Many-to-Many (User-Course)</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Data Flow Section -->
+        <div class="legend">
+            <div class="legend-title">🔄 Key Data Flows</div>
+            <div style="line-height: 2; color: #4a5568; margin-top: 10px;">
+                <strong>1. User Authentication:</strong> Client → Auth API → JWT Token → Stored in localStorage → Sent in headers for protected requests<br>
+                <strong>2. Course Creation (Instructor):</strong> Instructor Dashboard → POST /api/courses/ → Course Model → Database<br>
+                <strong>3. Chapter Creation (Instructor):</strong> Plate.js Editor → JSON content → POST /api/chapters/ → Chapter Model → Database<br>
+                <strong>4. Course Enrollment (Student):</strong> Student Dashboard → POST /api/courses/{id}/enroll → Enrollment Model → Database<br>
+                <strong>5. Chapter Access (Student):</strong> Student Request → Authorization Check → Filter public chapters → Return filtered data
+            </div>
+        </div>
+
+        <!-- Tech Stack Summary -->
+        <div class="legend" style="margin-top: 20px;">
+            <div class="legend-title">🛠️ Technology Stack Summary</div>
+            <div class="legend-items">
+                <div class="legend-item">
+                    <div class="legend-icon icon-frontend"></div>
+                    <span><strong>Frontend:</strong> React/Next.js, Plate.js, Tailwind CSS</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-icon icon-backend"></div>
+                    <span><strong>Backend:</strong> Django 5.x, Django REST Framework</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-icon icon-database"></div>
+                    <span><strong>Database:</strong> PostgreSQL (or SQLite for dev)</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-icon icon-auth"></div>
+                    <span><strong>Auth:</strong> JWT (djangorestframework-simplejwt)</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

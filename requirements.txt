@@ -1,0 +1,20 @@
+# Django and REST Framework
+Django==5.0
+djangorestframework==3.14.0
+djangorestframework-simplejwt==5.3.0
+
+# CORS handling
+django-cors-headers==4.3.0
+
+# Database (PostgreSQL for production)
+psycopg2-binary==2.9.9
+
+# Environment variables
+python-decouple==3.8
+
+# For production
+gunicorn==21.2.0
+whitenoise==6.6.0
+
+# Development dependencies
+django-extensions==3.2.3
